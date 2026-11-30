@@ -190,7 +190,6 @@ rules:
   - RULE-SET,custom_direct,DIRECT
   - RULE-SET,custom_proxy,🐋 漏网之鱼
   - RULE-SET,AI,💬 AI
-  - RULE-SET,tracker,DIRECT
   - RULE-SET,geosite-category-ads-all,REJECT
   - RULE-SET,geosite-cn,DIRECT
   - RULE-SET,geoip-cn,DIRECT
@@ -287,10 +286,4 @@ rule-providers:
     behavior: domain
     interval: 86400
     url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/custom_proxy.yaml"
-    format: yaml
-  tracker:
-    type: http
-    behavior: domain
-    interval: 86400
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tracker.mrs"
     format: yaml
