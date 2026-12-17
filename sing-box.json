@@ -18,10 +18,12 @@
       "store_dns": true
     }
   },
-  "http_clients": {
-    "tag": "github",
-    "detour": "🐋 漏网之鱼"
-  },
+  "http_clients": [
+    {
+      "tag": "github",
+      "detour": "🐋 漏网之鱼"
+    }
+  ],
   "dns": {
     "servers": [
       {
