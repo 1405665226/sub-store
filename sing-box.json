@@ -54,8 +54,7 @@
         "tls": {
           "enabled": true,
           "server_name": "d1--ov-gotcha07.bilivideo.com"
-        },
-        "detour": "Direct"
+        }
       },
       {
         "tag": "ct2",
@@ -66,8 +65,7 @@
         "tls": {
           "enabled": true,
           "server_name": "d1--ov-gotcha07.bilivideo.com"
-        },
-        "detour": "Direct"
+        }
       },
       {
         "tag": "fakeip",
