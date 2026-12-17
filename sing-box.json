@@ -240,7 +240,7 @@
     }
   ],
   "route": {
-    "default_domain_resolver": "ct",
+    "default_domain_resolver": "Ali",
     "default_http_client": "github",
     "auto_detect_interface": true,
     "find_process": true,
