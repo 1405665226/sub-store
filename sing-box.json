@@ -52,8 +52,7 @@
         "server_port": 8080,
         "path": "/dns-query",
         "tls": {
-          "enabled": true,
-          "server_name": "d1--ov-gotcha07.bilivideo.com"
+          "enabled": true
         }
       },
       {
@@ -63,8 +62,7 @@
         "server_port": 8080,
         "path": "/dns-query",
         "tls": {
-          "enabled": true,
-          "server_name": "d1--ov-gotcha07.bilivideo.com"
+          "enabled": true
         }
       },
       {
