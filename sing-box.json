@@ -27,25 +27,13 @@
           "dns.alidns.com": [
             "223.5.5.5"
           ],
-          "doh.pub": [
-            "119.29.29.29"
-          ],
           "dns.google": [
             "8.8.8.8"
-          ]，
-          "cloudflare-dns.com": [
-            "1.1.1.1"
           ]
         }
       },
       {
         "tag": "Ali",
-        "type": "https",
-        "server": "dns.alidns.com",
-        "domain_resolver": "hosts"
-      },
-      {
-        "tag": "Tencent",
         "type": "https",
         "server": "dns.alidns.com",
         "domain_resolver": "hosts"
@@ -58,11 +46,24 @@
         "detour": "🐋 漏网之鱼"
       },
       {
-        "tag": "Cloudflare",
+        "tag": "ct1",
         "type": "https",
-        "server": "cloudflare-dns.com",
-        "domain_resolver": "hosts",
-        "detour": "🐋 漏网之鱼"
+        "server": "38.76.213.238",
+        "server_port": 8080,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true
+        }
+      },
+      {
+        "tag": "ct2",
+        "type": "https",
+        "server": "149.104.6.147",
+        "server_port": 8080,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true
+        }
       },
       {
         "tag": "fakeip",
@@ -80,6 +81,44 @@
       }
     ],
     "rules": [
+      {
+        "domain_suffix": [
+          "ctcxianyu.com",
+          "525536.xyz"
+        ],
+        "action": "evaluate",
+        "server": "ct1",
+        "tag": "ct1-response"
+      },
+      {
+        "domain_suffix": [
+          "ctcxianyu.com",
+          "525536.xyz"
+        ],
+        "action": "evaluate",
+        "server": "ct2",
+        "tag": "ct2-response"
+      },
+      {
+        "domain_suffix": [
+          "ctcxianyu.com",
+          "525536.xyz"
+        ],
+        "match_response": "ct1-response",
+        "ip_accept_any": true,
+        "action": "respond",
+        "race": true
+      },
+      {
+        "domain_suffix": [
+          "ctcxianyu.com",
+          "525536.xyz"
+        ],
+        "match_response": "ct2-response",
+        "ip_accept_any": true,
+        "action": "respond",
+        "race": true
+      },
       {
         "rule_set": [
           "geosite-private"
@@ -112,7 +151,7 @@
     ],
     "optimistic": true,
     "strategy": "prefer_ipv4",
-    "final": "Google"
+    "final": "Ali"
   },
   "inbounds": [
     {
@@ -144,6 +183,32 @@
   "outbounds": [
     {
       "tag": "🐋 漏网之鱼",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港",
+        "🇺🇸 美国",
+        "🇯🇵 日本",
+        "🇰🇷 韩国",
+        "🇸🇬 新加坡",
+        "🇨🇳 台湾",
+        "Direct"
+      ]
+    },
+    {
+      "tag": "🎮 游戏",
+      "type": "selector",
+      "outbounds": [
+        "🇭🇰 香港",
+        "🇺🇸 美国",
+        "🇯🇵 日本",
+        "🇰🇷 韩国",
+        "🇸🇬 新加坡",
+        "🇨🇳 台湾",
+        "Direct"
+      ]
+    },
+    {
+      "tag": "💬 AI",
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港",
@@ -210,7 +275,6 @@
   ],
   "route": {
     "default_domain_resolver": "Ali",
-    "default_http_client": "default",
     "auto_detect_interface": true,
     "find_process": true,
     "final": "🐋 漏网之鱼",
@@ -237,26 +301,49 @@
         "outbound": "Direct"
       },
       {
-        "domain_suffix": [
-          "msftconnecttest.com",
-          "msftncsi.com"
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "rule_set": [
+              "nvidia"
+            ]
+          },
+          {
+            "rule_set": [
+              "geosite-category-games"
+            ]
+          },
+          {
+            "rule_set": [
+              "steam"
+            ]
+          },
+          {
+            "rule_set": [
+              "xbox"
+            ]
+          },
+          {
+            "rule_set": [
+              "ea"
+            ]
+          },
+          {
+            "rule_set": [
+              "epicgames"
+            ]
+          }
         ],
         "action": "route",
-        "outbound": "Direct"
+        "outbound": "🎮 游戏"
       },
       {
         "rule_set": [
-          "geosite-private"
+          "AI"
         ],
         "action": "route",
-        "outbound": "Direct"
-      },
-      {
-        "rule_set": [
-          "geoip-private"
-        ],
-        "action": "route",
-        "outbound": "Direct"
+        "outbound": "💬 AI"
       },
       {
         "rule_set": [
@@ -266,14 +353,30 @@
       },
       {
         "rule_set": [
-          "geosite-cn"
+          "proxy"
         ],
         "action": "route",
-        "outbound": "Direct"
+        "outbound": "🐋 漏网之鱼"
       },
       {
-        "rule_set": [
-          "geoip-cn"
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "rule_set": ["geosite-private"]
+          },
+          {
+            "rule_set": ["geoip-private"]
+          },
+          {
+            "rule_set": ["geosite-cn"]
+          },
+          {
+            "rule_set": ["geoip-cn"]
+          },
+          {
+            "rule_set": ["direct"]
+          }
         ],
         "action": "route",
         "outbound": "Direct"
@@ -287,6 +390,18 @@
       }
     ],
     "rule_set": [
+      {
+        "tag": "direct",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/direct.json",
+        "format": "source"
+      },
+      {
+        "tag": "proxy",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/proxy.json",
+        "format": "source"
+      },
       {
         "tag": "geosite-private",
         "type": "remote",
@@ -321,6 +436,48 @@
         "tag": "geosite-geolocation-!cn",
         "type": "remote",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/geolocation-!cn.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "nvidia",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/nvidia.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "AI",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/category-ai-!cn.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "geosite-category-games",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/category-games.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "steam",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/steam.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "xbox",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/xbox.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "ea",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/ea.srs",
+        "format": "binary"
+      },
+      {
+        "tag": "epicgames",
+        "type": "remote",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/epicgames.srs",
         "format": "binary"
       }
     ]
