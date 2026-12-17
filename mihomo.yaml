@@ -84,7 +84,7 @@ dns:
       - "https://doh.pub/dns-query"
     "rule-set:geosite-geolocation-!cn":
       - "https://dns.google/dns-query"
-      - "https://dns.cloudflare.com/dns-query"
+      - "https://cloudflare-dns.com/dns-query"
     "rule-set:geosite-category-ads-all": rcode://success
     "+.msftconnecttest.com":
       - "223.5.5.5"
