@@ -46,19 +46,9 @@
         "detour": "🐋 漏网之鱼"
       },
       {
-        "tag": "ct1",
+        "tag": "ct",
         "type": "https",
         "server": "38.76.213.238",
-        "server_port": 8080,
-        "path": "/dns-query",
-        "tls": {
-          "enabled": true
-        }
-      },
-      {
-        "tag": "ct2",
-        "type": "https",
-        "server": "149.104.6.147",
         "server_port": 8080,
         "path": "/dns-query",
         "tls": {
@@ -86,38 +76,8 @@
           "ctcxianyu.com",
           "525536.xyz"
         ],
-        "action": "evaluate",
-        "server": "ct1",
-        "tag": "ct1-response"
-      },
-      {
-        "domain_suffix": [
-          "ctcxianyu.com",
-          "525536.xyz"
-        ],
-        "action": "evaluate",
-        "server": "ct2",
-        "tag": "ct2-response"
-      },
-      {
-        "domain_suffix": [
-          "ctcxianyu.com",
-          "525536.xyz"
-        ],
-        "match_response": "ct1-response",
-        "ip_accept_any": true,
-        "action": "respond",
-        "race": true
-      },
-      {
-        "domain_suffix": [
-          "ctcxianyu.com",
-          "525536.xyz"
-        ],
-        "match_response": "ct2-response",
-        "ip_accept_any": true,
-        "action": "respond",
-        "race": true
+        "action": "route",
+        "server": "ct"
       },
       {
         "rule_set": [
