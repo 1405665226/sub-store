@@ -53,7 +53,8 @@
         "path": "/dns-query",
         "tls": {
           "enabled": true
-        }
+        },
+        "detour": "Direct"
       },
       {
         "tag": "ct2",
@@ -63,7 +64,8 @@
         "path": "/dns-query",
         "tls": {
           "enabled": true
-        }
+        },
+        "detour": "Direct"
       },
       {
         "tag": "fakeip",
