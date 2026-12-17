@@ -27,8 +27,14 @@
           "dns.alidns.com": [
             "223.5.5.5"
           ],
+          "doh.pub": [
+            "119.29.29.29"
+          ],
           "dns.google": [
             "8.8.8.8"
+          ]，
+          "cloudflare-dns.com": [
+            "1.1.1.1"
           ]
         }
       },
@@ -39,10 +45,24 @@
         "domain_resolver": "hosts"
       },
       {
+        "tag": "Tencent",
+        "type": "https",
+        "server": "dns.alidns.com",
+        "domain_resolver": "hosts"
+      },
+      {
         "tag": "Google",
         "type": "https",
         "server": "dns.google",
-        "domain_resolver": "hosts"
+        "domain_resolver": "hosts",
+        "detour": "🐋 漏网之鱼"
+      },
+      {
+        "tag": "Cloudflare",
+        "type": "https",
+        "server": "cloudflare-dns.com",
+        "domain_resolver": "hosts",
+        "detour": "🐋 漏网之鱼"
       },
       {
         "tag": "fakeip",
@@ -61,11 +81,24 @@
     ],
     "rules": [
       {
-        "domain_suffix": [
-          "local",
-          "lan"
+        "rule_set": [
+          "geosite-private"
         ],
+        "action": "route",
         "server": "local"
+      },
+      {
+        "rule_set": [
+          "geosite-category-ads-all"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-cn"
+        ],
+        "action": "route",
+        "server": "Ali"
       },
       {
         "query_type": [
@@ -120,31 +153,6 @@
         "🇸🇬 新加坡",
         "🇨🇳 台湾",
         "Direct"
-      ]
-    },
-    {
-      "tag": "🎮 游戏",
-      "type": "selector",
-      "outbounds": [
-        "🇭🇰 香港",
-        "🇺🇸 美国",
-        "🇯🇵 日本",
-        "🇰🇷 韩国",
-        "🇸🇬 新加坡",
-        "🇨🇳 台湾",
-        "Direct"
-      ]
-    },
-    {
-      "tag": "💬 AI",
-      "type": "selector",
-      "outbounds": [
-        "🇭🇰 香港",
-        "🇺🇸 美国",
-        "🇯🇵 日本",
-        "🇰🇷 韩国",
-        "🇸🇬 新加坡",
-        "🇨🇳 台湾"
       ]
     },
     {
