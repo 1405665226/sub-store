@@ -234,7 +234,7 @@
     }
   ],
   "route": {
-    "default_domain_resolver": "Ali",
+    "default_domain_resolver": "ct",
     "auto_detect_interface": true,
     "find_process": true,
     "final": "🐋 漏网之鱼",
