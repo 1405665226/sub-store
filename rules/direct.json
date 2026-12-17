@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        
+      ],
+      "domain_suffix": [
+        "msftconnecttest.com",
+        "msftncsi.com"
+      ],
+      "ip_cidr": [
+        "38.76.213.238/32",
+        "149.104.6.147/32"
+      ]
+    }
+  ]
+}
