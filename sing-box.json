@@ -20,7 +20,62 @@
   },
   "dns": {
     "servers": [
-      
+      {
+        "tag": "hosts",
+        "type": "hosts",
+        "predefined": {
+          "dns.alidns.com": [
+            "223.5.5.5"
+          ],
+          "doh.pub": [
+            "119.29.29.29"
+          ],
+          "dns.google": [
+            "8.8.8.8"
+          ],
+          "cloudflare-dns.com": [
+            "1.1.1.1"
+          ]
+        }
+      },
+      {
+        "tag": "Ali",
+        "type": "https",
+        "server": "dns.alidns.com",
+        "domain_resolver": "hosts"
+      },
+      {
+        "tag": "Tencent",
+        "type": "https",
+        "server": "doh.pub",
+        "domain_resolver": "hosts"
+      },
+      {
+        "tag": "Google",
+        "type": "https",
+        "server": "dns.google",
+        "domain_resolver": "hosts"
+      },
+      {
+        "tag": "Cloudflare",
+        "type": "https",
+        "server": "cloudflare-dns.com",
+        "domain_resolver": "hosts"
+      },
+      {
+        "tag": "fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      },
+      {
+        "tag": "local",
+        "type": "local",
+        "neighbor_domain": [
+          ".local",
+          ".lan"
+        ]
+      }
     ],
     "rules": [
       
