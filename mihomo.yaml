@@ -197,6 +197,18 @@ rules:
   - MATCH,🐋 漏网之鱼
 
 rule-providers:
+  direct:
+    type: http
+    behavior: classical
+    interval: 86400
+    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/direct.yaml"
+    format: yaml
+  proxy:
+    type: http
+    behavior: classical
+    interval: 86400
+    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/proxy.yaml"
+    format: yaml
   geosite-private:
     type: http
     behavior: domain
@@ -233,17 +245,23 @@ rule-providers:
     interval: 86400
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs"
     format: mrs
-  geosite-category-games:
-    type: http
-    behavior: domain
-    interval: 86400
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-games.mrs"
-    format: mrs
   nvidia:
     type: http
     behavior: domain
     interval: 86400
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/nvidia.mrs"
+    format: mrs
+  AI:
+    type: http
+    behavior: domain
+    interval: 86400
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"
+    format: mrs
+  geosite-category-games:
+    type: http
+    behavior: domain
+    interval: 86400
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-games.mrs"
     format: mrs
   steam:
     type: http
@@ -269,21 +287,3 @@ rule-providers:
     interval: 86400
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/epicgames.mrs"
     format: mrs
-  AI:
-    type: http
-    behavior: domain
-    interval: 86400
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"
-    format: mrs
-  direct:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/direct.yaml"
-    format: yaml
-  proxy:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/proxy.yaml"
-    format: yaml
