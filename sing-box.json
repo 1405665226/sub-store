@@ -9,7 +9,7 @@
       "external_ui": "ui",
       "secret": "",
       "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
-      "external_ui_download_detour": "🐋 漏网之鱼",
+      "external_ui_download_detour": "🚀 默认",
       "default_mode": "rule"
     },
     "cache_file": {
@@ -20,8 +20,8 @@
   },
   "http_clients": [
     {
-      "tag": "github",
-      "detour": "🇺🇸 美国 0.8×"
+      "tag": "Hello",
+      "detour": "🚀 默认"
     }
   ],
   "dns": {
@@ -49,7 +49,7 @@
         "type": "https",
         "server": "dns.google",
         "domain_resolver": "hosts",
-        "detour": "🐋 漏网之鱼"
+        "detour": "🚀 默认"
       },
       {
         "tag": "ct",
@@ -155,7 +155,7 @@
   ],
   "outbounds": [
     {
-      "tag": "🐋 漏网之鱼",
+      "tag": "🚀 默认",
       "type": "selector",
       "outbounds": [
         "🇭🇰 香港",
@@ -248,10 +248,10 @@
   ],
   "route": {
     "default_domain_resolver": "ct",
-    "default_http_client": "github",
+    "default_http_client": "Hello",
     "auto_detect_interface": true,
     "find_process": true,
-    "final": "🐋 漏网之鱼",
+    "final": "🚀 默认",
     "rules": [
       {
         "action": "sniff"
@@ -330,7 +330,7 @@
           "proxy"
         ],
         "action": "route",
-        "outbound": "🐋 漏网之鱼"
+        "outbound": "🚀 默认"
       },
       {
         "type": "logical",
@@ -360,7 +360,7 @@
           "geosite-geolocation-!cn"
         ],
         "action": "route",
-        "outbound": "🐋 漏网之鱼"
+        "outbound": "🚀 默认"
       }
     ],
     "rule_set": [
