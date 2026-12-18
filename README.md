@@ -11,6 +11,6 @@
 
   [Mihomo Wiki](https://wiki.metacubex.one)
 
-  [sing-box](https://sing-box.sagernet.org)
+  [sing-box Wiki](https://sing-box.sagernet.org)
 
   [Toperlock/sing-box-subscribe](https://github.com/Toperlock/sing-box-subscribe/blob/main/config_template)
