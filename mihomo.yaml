@@ -28,7 +28,9 @@ sniffer:
 
 tun:
   enable: true
+  device: tun0
   stack: system
+  dns-mode: hijack
   dns-hijack:
     - "any:53"
     - "tcp://any:53"
@@ -50,6 +52,7 @@ tun:
 dns:
   enable: true
   ipv6: false
+  listen: 0.0.0.0:53
   use-hosts: true
   respect-rules: true
   cache-algorithm: arc
