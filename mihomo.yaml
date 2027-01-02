@@ -80,11 +80,11 @@ dns:
     - "223.5.5.5"
     - "119.29.29.29"
   nameserver:
-    - "https://dns.alidns.com/dns-query"
-    - "https://doh.pub/dns-query"
+    - "https://dns.google/dns-query"
+    - "https://cloudflare-dns.com/dns-query"
   proxy-server-nameserver:
-    - "https://dns.alidns.com/dns-query"
-    - "https://doh.pub/dns-query"
+    - "https://dns.google/dns-query"
+    - "https://cloudflare-dns.com/dns-query"
   nameserver-policy:
     "rule-set:geosite-cn":
       - "https://dns.alidns.com/dns-query"
@@ -200,13 +200,13 @@ rule-providers:
     type: http
     behavior: classical
     interval: 86400
-    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/direct.yaml"
+    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/mihomo/direct.yaml"
     format: yaml
   proxy:
     type: http
     behavior: classical
     interval: 86400
-    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/proxy.yaml"
+    url: "https://raw.githubusercontent.com/1405665226/sub-store/refs/heads/main/rules/mihomo/proxy.yaml"
     format: yaml
   geosite-private:
     type: http
