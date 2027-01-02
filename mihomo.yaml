@@ -105,6 +105,9 @@ dns:
     "+.doppiocdn.net":
       - "https://dns.google/dns-query"
       - "https://cloudflare-dns.com/dns-query"
+    "+.mmcdn.com":
+      - "https://dns.google/dns-query"
+      - "https://cloudflare-dns.com/dns-query"
     "+.ctcxianyu.com":
       - "https://38.76.213.238:8080/dns-query"
       - "https://149.104.6.147:8080/dns-query"
