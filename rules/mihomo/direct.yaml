@@ -2,4 +2,3 @@ payload:
     - DOMAIN-SUFFIX,msftconnecttest.com
     - DOMAIN-SUFFIX,msftncsi.com
     - DOMAIN-KEYWORD,doppiocdn
-    // - DOMAIN-KEYWORD,mmcdn
